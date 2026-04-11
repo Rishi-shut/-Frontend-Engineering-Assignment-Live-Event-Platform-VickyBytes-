@@ -122,7 +122,7 @@ export default function EventListingPage() {
               key={event.id}
               className={`transition-all duration-700 delay-[${index * 50}ms] transform ${isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}
             >
-              <EventCard event={event} />
+              <EventCard event={event} index={index} />
             </div>
           ))}
         </div>
