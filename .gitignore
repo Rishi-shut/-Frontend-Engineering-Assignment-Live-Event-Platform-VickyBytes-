@@ -1,89 +1,41 @@
-# Dependencies
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
 node_modules/
-.pnp
-.pnp.js
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# Next.js
-.next/
-out/
-build/
+# testing
+/coverage
 
-# Production builds
-dist/
+# next.js
+/.next/
+/out/
 
-# Environment variables
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.env*.local
+# production
+/build
 
-# Debug logs
+# misc
+.DS_Store
+*.pem
+
+# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
-*.log
+.pnpm-debug.log*
 
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-desktop.ini
+# env files (can opt-in for committing if needed)
+.env*
 
-# Editor directories and files
-.vscode/
-.idea/
-*.swp
-*.swo
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-.cursor/
+# vercel
+.vercel
 
-# TypeScript
+# typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# Testing
-coverage/
-.nyc_output/
-cypress/videos/
-cypress/screenshots/
-
-# Vercel
-.vercel/
-
-# Turbopack
-.turbo/
-
-# Cache
-.cache/
-.eslintcache
-.stylelintcache
-
-# Package manager lock files (keep only one)
-# Uncomment whichever you DON'T use:
-# yarn.lock
-# pnpm-lock.yaml
-# package-lock.json
-
-# Storybook
-storybook-static/
-
-# AI/tools
-.gemini/
-.agents/
-_agents/
-
-# Documentation
-docs/
-CLAUDE.md
-AGENTS.md
