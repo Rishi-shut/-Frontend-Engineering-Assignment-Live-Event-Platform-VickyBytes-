@@ -53,7 +53,7 @@ export default function EventListingPage() {
 
   return (
     <div className="min-h-screen pb-20">
-      <Navbar onSearch={setSearchTerm} />
+      <Navbar onSearchChange={setSearchTerm} searchQuery={searchTerm} />
       
       <main className="max-w-[1600px] w-full mx-auto px-4 pt-10 sm:pt-16 lg:px-12">
         
