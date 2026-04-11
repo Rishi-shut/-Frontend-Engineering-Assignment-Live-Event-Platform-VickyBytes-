@@ -11,8 +11,7 @@
 
 ## 🌐 Deployment Link
 
-> **Live Demo**: [https://your-vercel-url.vercel.app](https://your-vercel-url.vercel.app)
-> *(Update this URL after deploying to Vercel)*
+> **Live Demo**: https://streamverse-jet.vercel.app/
 
 ---
 
@@ -65,7 +64,6 @@ cd your-repo-name
 
 ### 2. Install dependencies
 ```bash
-cd app
 npm install
 ```
 
@@ -89,26 +87,28 @@ npm start
 ```
 .
 ├── app/                        ← Next.js application
-│   ├── app/
-│   │   ├── layout.tsx          ← Root layout (font, metadata)
-│   │   ├── globals.css         ← Design system (CSS vars, animations)
-│   │   ├── page.tsx            ← Event Listing Page (Part 1)
-│   │   └── event/[id]/
-│   │       ├── page.tsx        ← Server component (SEO, data)
-│   │       └── EventStreamingPage.tsx  ← Streaming UI (Part 2)
-│   ├── components/
-│   │   ├── Navbar.tsx          ← Sticky navigation with search
-│   │   ├── EventCard.tsx       ← Custom event card
-│   │   ├── FilterChips.tsx     ← Category + live filters
-│   │   ├── VideoPlayer.tsx     ← Responsive YouTube embed
-│   │   └── LiveChat.tsx        ← Live chat with simulation
-│   └── data/
-│       ├── events.ts           ← 15 mock events + types
-│       └── chatMessages.ts     ← Chat seed + simulation pool
-├── docs/                       ← Technical documentation
+│   ├── layout.tsx          ← Root layout (font, metadata)
+│   ├── globals.css         ← Design system (CSS vars, animations)
+│   ├── page.tsx            ← Event Listing Page (Part 1)
+│   └── event/[id]/
+│       ├── page.tsx        ← Server component (SEO, data)
+│       └── EventStreamingPage.tsx  ← Streaming UI (Part 2)
+├── components/
+│   ├── Navbar.tsx          ← Sticky navigation with search
+│   ├── EventCard.tsx       ← Custom event card
+│   ├── FilterChips.tsx     ← Category + live filters
+│   ├── VideoPlayer.tsx     ← Responsive YouTube embed
+│   └── LiveChat.tsx        ← Live chat with simulation
+├── data/
+│   ├── events.ts           ← 15 mock events + types
+│   └── chatMessages.ts     ← Chat seed + simulation pool
+├── public/                 ← Static assets for deployment
+├── docs/                   ← Technical documentation
 │   ├── PART1_EVENT_LISTING.md
 │   ├── PART2_STREAMING_PAGE.md
 │   └── ARCHITECTURE.md
+├── package.json            ← Dependencies and scripts
+├── tailwind.config.js      ← Styling configuration
 ├── .gitignore
 └── README.md
 ```
@@ -173,9 +173,10 @@ Detailed technical documentation for each part lives in the `/docs` folder:
 1. Push this repo to GitHub
 2. Go to [vercel.com](https://vercel.com) → New Project
 3. Import your GitHub repository
-4. Set **Root Directory** to `app`
-5. Vercel auto-detects Next.js — click **Deploy**
-6. Update the deployment URL in this README
+4. Ensure **Framework Preset** is set to `Next.js`
+5. Ensure **Root Directory** is `left blank`  (Do not type anything)
+6. Vercel auto-detects everything — click **Deploy**
+7. Update the deployment URL in this README
 
 ---
 
