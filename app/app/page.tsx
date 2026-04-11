@@ -211,9 +211,8 @@ export default function HomePage() {
         color: 'var(--text-muted)',
         fontSize: '0.85rem',
       }}>
-        <div style={{ maxWidth: 1400, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-          <span><strong style={{ color: 'var(--primary-light)' }}>StreamVerse</strong> — Live Event Streaming Platform</span>
-          <span>Built for VickyBytes Frontend Assignment • 2026</span>
+        <div style={{ maxWidth: 1400, margin: '0 auto', display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+          <span><strong style={{ color: 'var(--primary-light)' }}>StreamVerse</strong> — Live Event Streaming Platform © 2026</span>
         </div>
       </footer>
     </div>

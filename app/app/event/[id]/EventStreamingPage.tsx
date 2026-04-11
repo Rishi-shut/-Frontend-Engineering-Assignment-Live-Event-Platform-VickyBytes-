@@ -200,16 +200,6 @@ export default function EventStreamingPage({ event }: Props) {
                 </div>
               </div>
 
-              <div style={{ width: 1, background: 'var(--border)' }} />
-
-              {/* Likes */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <PeopleIcon sx={{ fontSize: 16, color: 'var(--text-muted)' }} />
-                <div>
-                  <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Interested</div>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)' }}>{formatViewerCount(likeCount)}</div>
-                </div>
-              </div>
             </div>
 
             {/* Action buttons */}
