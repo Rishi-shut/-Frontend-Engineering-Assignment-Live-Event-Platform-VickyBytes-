@@ -21,12 +21,23 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
     const base = viewerCount || 12; // Baseline of 12 if 0
     return Math.max(5, base + Math.floor(Math.random() * (base * 0.1) - (base * 0.05)));
   });
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const idxRef = useRef(0);
 
-  // Auto-scroll
+  // Auto-scroll logic that stays within the container and avoids "page yanking"
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const container = containerRef.current;
+    if (!container) return;
+
+    // Check if the user is near the bottom (within 150px)
+    const isNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 150;
+    
+    if (isNearBottom || messages.length <= initialMessages.length + 1) {
+      container.scrollTo({
+        top: container.scrollHeight,
+        behavior: 'smooth'
+      });
+    }
   }, [messages]);
 
   // Simulate incoming messages
@@ -116,14 +127,17 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
       </div>
 
       {/* Messages */}
-      <div style={{
-        flex: 1,
-        overflowY: 'auto',
-        padding: '0.75rem',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '0.4rem',
-      }}>
+      <div 
+        ref={containerRef}
+        style={{
+          flex: 1,
+          overflowY: 'auto',
+          padding: '0.75rem',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '0.4rem',
+        }}
+      >
         {messages.map((msg) => (
           <div
             key={msg.id}
@@ -178,7 +192,6 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
             </div>
           </div>
         ))}
-        <div ref={messagesEndRef} />
       </div>
 
       {/* Emoji picker */}
