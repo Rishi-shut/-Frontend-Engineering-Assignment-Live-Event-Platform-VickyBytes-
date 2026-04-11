@@ -64,6 +64,9 @@ export default function EventCard({ event, index }: EventCardProps) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       style={{
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
         background: 'var(--bg-surface)',
         border: `1px solid ${isHovered ? 'var(--primary)' : 'var(--border)'}`,
         borderRadius: 16,
@@ -171,7 +174,7 @@ export default function EventCard({ event, index }: EventCardProps) {
       </div>
 
       {/* Card Body */}
-      <div style={{ padding: '1rem' }}>
+      <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
         {/* Streamer + category */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: '0.5rem' }}>
           <div style={{
@@ -227,7 +230,7 @@ export default function EventCard({ event, index }: EventCardProps) {
         </div>
 
         {/* Actions row */}
-        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginTop: 'auto' }}>
           
           {/* Like */}
           <button

@@ -9,18 +9,34 @@ import { formatViewerCount } from '@/data/events';
 
 interface LiveChatProps {
   viewerCount: number;
+  isLive?: boolean;
 }
 
 const emojis = ['🔥', '💜', '🎉', '👀', '🚀', '💯', '😂', '🙌', '⚡', '🎮', '🏆', '❤️'];
 
-export default function LiveChat({ viewerCount }: LiveChatProps) {
-  const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
+export default function LiveChat({ viewerCount, isLive = true }: LiveChatProps) {
+  const [messages, setMessages] = useState<any[]>(() => 
+    initialMessages.map((msg, i) => ({
+      ...msg,
+      id: `init-${i}`,
+      // Deterministic initial time to prevent hydration mismatch
+      timestamp: new Date(2026, 0, 1, 10, i),
+    }))
+  );
+  
+  // Re-calculate timestamps on mount to avoid hydration mismatch
+  useEffect(() => {
+    setMessages((prev) => 
+      prev.map((msg, i) => ({
+        ...msg,
+        timestamp: new Date(Date.now() - (initialMessages.length - i) * 60000)
+      }))
+    );
+  }, []);
+
   const [input, setInput] = useState('');
   const [showEmoji, setShowEmoji] = useState(false);
-  const [liveViewers, setLiveViewers] = useState(() => {
-    const base = viewerCount || 12; // Baseline of 12 if 0
-    return Math.max(5, base + Math.floor(Math.random() * (base * 0.1) - (base * 0.05)));
-  });
+  const [liveViewers, setLiveViewers] = useState(viewerCount || 12);
   const containerRef = useRef<HTMLDivElement>(null);
   const idxRef = useRef(0);
 
@@ -42,6 +58,8 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
 
   // Simulate incoming messages
   useEffect(() => {
+    if (!isLive) return;
+
     const interval = setInterval(() => {
       const msg = simulatedMessages[idxRef.current % simulatedMessages.length];
       idxRef.current++;
@@ -61,7 +79,7 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
       });
     }, 2200 + Math.random() * 1200);
     return () => clearInterval(interval);
-  }, [viewerCount]);
+  }, [viewerCount, isLive]);
 
   const sendMessage = () => {
     if (!input.trim()) return;
@@ -94,35 +112,43 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
     <div style={{
       display: 'flex',
       flexDirection: 'column',
-      height: '100%',
-      background: 'var(--bg-surface)',
-      border: '1px solid var(--border)',
-      borderRadius: 16,
+      height: isLive ? '100%' : 'auto',
+      background: isLive ? 'var(--bg-surface)' : 'transparent',
+      border: isLive ? '1px solid var(--border)' : 'none',
+      borderRadius: isLive ? 16 : 0,
       overflow: 'hidden',
     }}>
       {/* Header */}
       <div style={{
-        padding: '0.85rem 1rem',
-        borderBottom: '1px solid var(--border)',
+        padding: isLive ? '0.85rem 1rem' : '0 0 1.5rem 0',
+        borderBottom: isLive ? '1px solid var(--border)' : 'none',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        background: 'var(--bg-elevated)',
+        background: isLive ? 'var(--bg-elevated)' : 'transparent',
         flexShrink: 0,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div style={{
-            width: 8, height: 8, borderRadius: '50%',
-            background: '#ef4444',
-            animation: 'livePulse 1.5s ease-in-out infinite',
-          }} />
-          <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
-            Live Chat
+          {isLive && (
+            <div style={{
+              width: 8, height: 8, borderRadius: '50%',
+              background: '#ef4444',
+              animation: 'livePulse 1.5s ease-in-out infinite',
+            }} />
+          )}
+          <span style={{ fontWeight: 700, fontSize: isLive ? '0.9rem' : '1.3rem', color: 'var(--text-primary)' }}>
+            {isLive ? 'Live Chat' : 'Comments'}
           </span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: 'var(--text-secondary)', fontSize: '0.75rem' }}>
-          <PeopleIcon sx={{ fontSize: 14 }} />
-          <span>{formatViewerCount(liveViewers)}</span>
+          {isLive ? (
+            <>
+              <PeopleIcon sx={{ fontSize: 14 }} />
+              <span>{formatViewerCount(liveViewers)}</span>
+            </>
+          ) : (
+            <span>{Math.floor(viewerCount * 2.8)} Comments</span>
+          )}
         </div>
       </div>
 
@@ -131,11 +157,11 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
         ref={containerRef}
         style={{
           flex: 1,
-          overflowY: 'auto',
-          padding: '0.75rem',
+          overflowY: isLive ? 'auto' : 'visible',
+          padding: isLive ? '0.75rem' : '0',
           display: 'flex',
           flexDirection: 'column',
-          gap: '0.4rem',
+          gap: isLive ? '0.4rem' : '1.5rem',
         }}
       >
         {messages.map((msg) => (
@@ -202,6 +228,7 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
           display: 'flex', flexWrap: 'wrap', gap: 4,
           background: 'var(--bg-elevated)',
           flexShrink: 0,
+          order: isLive ? undefined : -1,
         }}>
           {emojis.map((em) => (
             <button
@@ -223,11 +250,13 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
 
       {/* Input */}
       <div style={{
-        padding: '0.75rem',
-        borderTop: '1px solid var(--border)',
+        padding: isLive ? '0.75rem' : '0',
+        borderTop: isLive ? '1px solid var(--border)' : 'none',
         display: 'flex', gap: 8,
-        background: 'var(--bg-elevated)',
+        background: isLive ? 'var(--bg-elevated)' : 'transparent',
         flexShrink: 0,
+        order: isLive ? undefined : -1,
+        marginBottom: isLive ? 0 : '2rem',
       }}>
         <button
           onClick={() => setShowEmoji(!showEmoji)}
