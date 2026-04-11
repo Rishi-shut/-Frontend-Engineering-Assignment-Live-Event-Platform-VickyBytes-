@@ -17,7 +17,10 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [input, setInput] = useState('');
   const [showEmoji, setShowEmoji] = useState(false);
-  const [liveViewers, setLiveViewers] = useState(viewerCount);
+  const [liveViewers, setLiveViewers] = useState(() => {
+    const base = viewerCount || 12; // Baseline of 12 if 0
+    return Math.max(5, base + Math.floor(Math.random() * (base * 0.1) - (base * 0.05)));
+  });
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const idxRef = useRef(0);
 
@@ -28,7 +31,6 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
 
   // Simulate incoming messages
   useEffect(() => {
-    if (viewerCount === 0) return;
     const interval = setInterval(() => {
       const msg = simulatedMessages[idxRef.current % simulatedMessages.length];
       idxRef.current++;
@@ -40,9 +42,13 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
           timestamp: new Date(),
         },
       ]);
-      // Fluctuate viewer count slightly
-      setLiveViewers((v) => v + Math.floor(Math.random() * 200 - 100));
-    }, 2200 + Math.random() * 800);
+      // Fluctuate viewer count slightly based on scale
+      setLiveViewers((v) => {
+        const fluctuationRange = Math.max(2, Math.floor(v * 0.01));
+        const delta = Math.floor(Math.random() * (fluctuationRange * 2) - fluctuationRange);
+        return Math.max(5, v + delta);
+      });
+    }, 2200 + Math.random() * 1200);
     return () => clearInterval(interval);
   }, [viewerCount]);
 

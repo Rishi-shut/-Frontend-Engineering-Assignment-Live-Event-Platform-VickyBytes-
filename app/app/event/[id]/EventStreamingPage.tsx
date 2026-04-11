@@ -289,7 +289,7 @@ export default function EventStreamingPage({ event }: Props) {
           }}
             className="chat-panel"
           >
-            <LiveChat viewerCount={event.viewerCount} />
+            <LiveChat viewerCount={event.isLive ? event.viewerCount : Math.floor(event.likes * 0.012)} />
           </div>
         </div>
       </main>
