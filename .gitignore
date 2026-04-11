@@ -82,3 +82,8 @@ storybook-static/
 .gemini/
 .agents/
 _agents/
+
+# Documentation
+docs/
+CLAUDE.md
+AGENTS.md
