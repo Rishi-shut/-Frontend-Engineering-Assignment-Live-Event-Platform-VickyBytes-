@@ -9,9 +9,9 @@ export interface ChatMessage {
 }
 
 const colors = [
-  "#7c3aed", "#a855f7", "#ec4899", "#ef4444",
-  "#f97316", "#eab308", "#22c55e", "#06b6d4",
-  "#3b82f6", "#8b5cf6",
+  "#3b82f6", "#6366f1", "#06b6d4", "#ef4444",
+  "#10b981", "#f59e0b", "#f43f5e", "#8b5cf6",
+  "#38bdf8", "#818cf8"
 ];
 
 function randomColor() {
@@ -19,7 +19,7 @@ function randomColor() {
 }
 
 export const initialMessages: ChatMessage[] = [
-  { id: "m0", user: "StreamBot", avatar: "SB", color: "#7c3aed", message: "Welcome to the live stream! 🎉 Chat is LIVE!", timestamp: new Date(Date.now() - 120000), isSystem: true },
+  { id: "m0", user: "StreamBot", avatar: "SB", color: "#3b82f6", message: "Welcome to the live stream! 🎉 Chat is LIVE!", timestamp: new Date(Date.now() - 120000), isSystem: true },
   { id: "m1", user: "xXDragonSlayer", avatar: "XD", color: randomColor(), message: "LETS GOOOOO THIS IS INSANE 🔥🔥🔥", timestamp: new Date(Date.now() - 110000) },
   { id: "m2", user: "cosmicVibes", avatar: "CV", color: randomColor(), message: "First time watching, is this usually this good?", timestamp: new Date(Date.now() - 105000) },
   { id: "m3", user: "ProGamer404", avatar: "PG", color: randomColor(), message: "NO WAY THAT JUST HAPPENED", timestamp: new Date(Date.now() - 100000) },
@@ -31,7 +31,7 @@ export const initialMessages: ChatMessage[] = [
   { id: "m9", user: "quantumLeap", avatar: "QL", color: randomColor(), message: "anyone else here from reddit?", timestamp: new Date(Date.now() - 70000) },
   { id: "m10", user: "MidnightCoder", avatar: "MC", color: randomColor(), message: "Stayed up just for this 😴➡️😳", timestamp: new Date(Date.now() - 65000) },
   { id: "m11", user: "xXDragonSlayer", avatar: "XD", color: "#ef4444", message: "OMGOMGOMGOMG", timestamp: new Date(Date.now() - 60000) },
-  { id: "m12", user: "StreamBot", avatar: "SB", color: "#7c3aed", message: "🎁 Giveaway happening at 100K viewers!", timestamp: new Date(Date.now() - 55000), isSystem: true },
+  { id: "m12", user: "StreamBot", avatar: "SB", color: "#3b82f6", message: "🎁 Giveaway happening at 100K viewers!", timestamp: new Date(Date.now() - 55000), isSystem: true },
   { id: "m13", user: "AuroraWave", avatar: "AW", color: randomColor(), message: "this is making history fr fr", timestamp: new Date(Date.now() - 50000) },
   { id: "m14", user: "CryptoKnight", avatar: "CK", color: randomColor(), message: "Chat is moving so fast 🚀", timestamp: new Date(Date.now() - 45000) },
   { id: "m15", user: "PixelWizard", avatar: "PW", color: randomColor(), message: "LFG!!!! 💜💜💜", timestamp: new Date(Date.now() - 40000) },
@@ -53,7 +53,7 @@ export const simulatedMessages: Omit<ChatMessage, "id" | "timestamp">[] = [
   { user: "MidnightCoder", avatar: "MC", color: randomColor(), message: "Worth staying up for 💯" },
   { user: "TechWatcher22", avatar: "TW", color: randomColor(), message: "10/10 experience from Tokyo 🇯🇵" },
   { user: "LunarEclipse", avatar: "LE", color: randomColor(), message: "absolute cinema" },
-  { user: "StreamBot", avatar: "SB", color: "#7c3aed", message: "🔴 You are watching LIVE — share this stream!", isSystem: true },
+  { user: "StreamBot", avatar: "SB", color: "#3b82f6", message: "🔴 You are watching LIVE — share this stream!", isSystem: true },
   { user: "NightCrawler", avatar: "NC", color: randomColor(), message: "I can't breathe this is too much" },
   { user: "VortexPrime", avatar: "VP", color: randomColor(), message: "POGGERS POGGERS POGGERS" },
   { user: "EclipseHunter", avatar: "EH", color: randomColor(), message: "chat is literally on fire rn 🔥" },

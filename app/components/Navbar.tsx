@@ -37,12 +37,12 @@ export default function Navbar({ searchQuery = '', onSearchChange, showSearch = 
               width: 36, height: 36, borderRadius: 10,
               background: 'var(--primary-gradient)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              boxShadow: '0 0 20px rgba(124,58,237,0.5)',
+              boxShadow: '0 4px 12px rgba(59,130,246,0.3)',
             }}>
               <LiveTvIcon sx={{ fontSize: 20, color: 'white' }} />
             </div>
-            <span style={{ fontWeight: 800, fontSize: '1.25rem', color: 'var(--text-primary)', letterSpacing: '-0.03em' }}>
-              Stream<span style={{ color: 'var(--primary-light)' }}>Verse</span>
+            <span style={{ fontWeight: 800, fontSize: '1.4rem', color: 'var(--text-primary)', letterSpacing: '-0.04em' }}>
+              Stream<span style={{ color: 'var(--primary)' }}>Verse</span>
             </span>
           </Link>
 
@@ -128,11 +128,11 @@ export default function Navbar({ searchQuery = '', onSearchChange, showSearch = 
             {/* Avatar */}
             <div style={{
               width: 36, height: 36, borderRadius: '50%',
-              background: 'var(--primary-gradient)',
+              background: 'var(--bg-elevated)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer',
-              color: 'white', flexShrink: 0,
-              border: '2px solid var(--primary)',
+              color: 'var(--primary)', flexShrink: 0,
+              border: '1.5px solid var(--primary)',
             }}>
               U
             </div>

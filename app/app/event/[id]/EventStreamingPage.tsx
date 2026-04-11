@@ -18,12 +18,12 @@ import TagIcon from '@mui/icons-material/Tag';
 import PeopleIcon from '@mui/icons-material/People';
 
 const categoryColors: Record<string, string> = {
-  Gaming: '#7c3aed',
-  Music: '#ec4899',
-  Sports: '#22c55e',
-  Tech: '#06b6d4',
-  Art: '#f97316',
-  Film: '#eab308',
+  Gaming: '#6366f1',
+  Music: '#d946ef',
+  Sports: '#10b981',
+  Tech: '#3b82f6',
+  Art: '#f59e0b',
+  Film: '#f43f5e',
 };
 
 interface Props {
@@ -210,10 +210,10 @@ export default function EventStreamingPage({ event }: Props) {
                 style={{
                   display: 'flex', alignItems: 'center', gap: 8,
                   padding: '0.65rem 1.25rem',
-                  background: liked ? 'rgba(239,68,68,0.12)' : 'var(--bg-surface)',
-                  border: `1px solid ${liked ? 'rgba(239,68,68,0.4)' : 'var(--border)'}`,
+                  background: liked ? 'rgba(59,130,246,0.1)' : 'var(--bg-surface)',
+                  border: `1px solid ${liked ? 'rgba(59,130,246,0.4)' : 'var(--border)'}`,
                   borderRadius: 12, cursor: 'pointer',
-                  color: liked ? '#ef4444' : 'var(--text-secondary)',
+                  color: liked ? 'var(--primary)' : 'var(--text-secondary)',
                   fontSize: '0.875rem', fontWeight: 600,
                   transition: 'all 0.2s',
                   transform: liked ? 'scale(1.03)' : 'scale(1)',

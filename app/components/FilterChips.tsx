@@ -21,13 +21,13 @@ const categoryIcons: Record<string, React.ReactNode> = {
 };
 
 const categoryColors: Record<string, { active: string; bg: string }> = {
-  All: { active: '#7c3aed', bg: 'rgba(124,58,237,0.15)' },
-  Gaming: { active: '#7c3aed', bg: 'rgba(124,58,237,0.15)' },
-  Music: { active: '#ec4899', bg: 'rgba(236,72,153,0.15)' },
-  Sports: { active: '#22c55e', bg: 'rgba(34,197,94,0.15)' },
-  Tech: { active: '#06b6d4', bg: 'rgba(6,182,212,0.15)' },
-  Art: { active: '#f97316', bg: 'rgba(249,115,22,0.15)' },
-  Film: { active: '#eab308', bg: 'rgba(234,179,8,0.15)' },
+  All: { active: '#3b82f6', bg: 'rgba(59,130,246,0.12)' },
+  Gaming: { active: '#6366f1', bg: 'rgba(99,102,241,0.12)' },
+  Music: { active: '#d946ef', bg: 'rgba(217,70,239,0.12)' },
+  Sports: { active: '#10b981', bg: 'rgba(16,185,129,0.12)' },
+  Tech: { active: '#3b82f6', bg: 'rgba(59,130,246,0.12)' },
+  Art: { active: '#f59e0b', bg: 'rgba(245,158,11,0.12)' },
+  Film: { active: '#f43f5e', bg: 'rgba(244,63,94,0.12)' },
 };
 
 interface FilterChipsProps {

@@ -49,14 +49,6 @@ export default function HomePage() {
 
         {/* Hero */}
         <section style={{ textAlign: 'center', padding: '3rem 1rem 2.5rem', position: 'relative' }}>
-          {/* Glow blob */}
-          <div style={{
-            position: 'absolute', top: '50%', left: '50%',
-            transform: 'translate(-50%, -60%)',
-            width: 600, height: 300,
-            background: 'radial-gradient(ellipse, rgba(124,58,237,0.15) 0%, transparent 70%)',
-            pointerEvents: 'none',
-          }} />
 
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -212,7 +204,7 @@ export default function HomePage() {
         fontSize: '0.85rem',
       }}>
         <div style={{ maxWidth: 1400, margin: '0 auto', display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-          <span><strong style={{ color: 'var(--primary-light)' }}>StreamVerse</strong> — Live Event Streaming Platform © 2026</span>
+          <span><strong style={{ color: 'var(--primary)' }}>StreamVerse</strong> — Live Event Streaming Platform © 2026</span>
         </div>
       </footer>
     </div>

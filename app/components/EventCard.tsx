@@ -17,12 +17,12 @@ interface EventCardProps {
 }
 
 const categoryColors: Record<string, string> = {
-  Gaming: '#7c3aed',
-  Music: '#ec4899',
-  Sports: '#22c55e',
-  Tech: '#06b6d4',
-  Art: '#f97316',
-  Film: '#eab308',
+  Gaming: '#6366f1',
+  Music: '#d946ef',
+  Sports: '#10b981',
+  Tech: '#3b82f6',
+  Art: '#f59e0b',
+  Film: '#f43f5e',
 };
 
 export default function EventCard({ event, index }: EventCardProps) {
@@ -65,15 +65,15 @@ export default function EventCard({ event, index }: EventCardProps) {
       onMouseLeave={() => setIsHovered(false)}
       style={{
         background: 'var(--bg-surface)',
-        border: `1px solid ${isHovered ? 'rgba(124,58,237,0.4)' : 'var(--border)'}`,
+        border: `1px solid ${isHovered ? 'var(--primary)' : 'var(--border)'}`,
         borderRadius: 16,
         overflow: 'hidden',
         cursor: 'pointer',
         transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-        transform: isHovered ? 'translateY(-4px)' : 'translateY(0)',
+        transform: isHovered ? 'translateY(-6px)' : 'translateY(0)',
         boxShadow: isHovered
-          ? '0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(124,58,237,0.15)'
-          : '0 4px 20px rgba(0,0,0,0.3)',
+          ? 'var(--shadow-refined)'
+          : '0 4px 6px -1px rgba(0, 0, 0, 0.2)',
         animationDelay: `${animDelay}ms`,
         animationFillMode: 'both',
       }}
@@ -280,26 +280,26 @@ export default function EventCard({ event, index }: EventCardProps) {
             style={{
               marginLeft: 'auto',
               display: 'flex', alignItems: 'center', gap: 4,
-              padding: '0.4rem 0.9rem',
+              padding: '0.45rem 1.1rem',
               background: 'var(--primary-gradient)',
               border: 'none',
               borderRadius: 10, cursor: 'pointer',
               color: 'white',
               fontSize: '0.75rem', fontWeight: 700,
               transition: 'all 0.2s',
-              boxShadow: '0 0 15px rgba(124,58,237,0.3)',
+              boxShadow: '0 4px 12px rgba(59,130,246,0.3)',
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.boxShadow = '0 0 25px rgba(124,58,237,0.5)';
-              (e.currentTarget as HTMLElement).style.transform = 'scale(1.03)';
+              (e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)';
+              (e.currentTarget as HTMLElement).style.boxShadow = '0 6px 16px rgba(59,130,246,0.4)';
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.boxShadow = '0 0 15px rgba(124,58,237,0.3)';
-              (e.currentTarget as HTMLElement).style.transform = 'scale(1)';
+              (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
+              (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 12px rgba(59,130,246,0.3)';
             }}
           >
-            <PlayCircleIcon sx={{ fontSize: 15 }} />
-            Watch
+            <PlayCircleIcon sx={{ fontSize: 16 }} />
+            WATCH
           </button>
         </div>
       </div>

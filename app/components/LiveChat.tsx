@@ -134,8 +134,8 @@ export default function LiveChat({ viewerCount }: LiveChatProps) {
               animation: 'slideInRight 0.25s ease-out',
               padding: msg.isSystem ? '0.3rem 0.5rem' : '0.2rem 0.3rem',
               borderRadius: 8,
-              background: msg.isSystem ? 'rgba(124,58,237,0.08)' : 'transparent',
-              border: msg.isSystem ? '1px solid rgba(124,58,237,0.15)' : 'none',
+              background: msg.isSystem ? 'rgba(59,130,246,0.1)' : 'transparent',
+              border: msg.isSystem ? '1px solid rgba(59,130,246,0.2)' : 'none',
             }}
           >
             {/* Avatar */}
